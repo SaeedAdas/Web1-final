@@ -1,0 +1,86 @@
+[
+  {
+    "id": "res_01",
+    "title": "MDN Web Docs: JavaScript Guide",
+    "category": "JavaScript",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "description": "دليل شامل لمفاهيم JavaScript مع أمثلة عملية."
+  },
+  {
+    "id": "res_02",
+    "title": "MDN Web Docs: localStorage",
+    "category": "JavaScript",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+    "description": "مرجع سريع لاستخدام localStorage لحفظ البيانات على المتصفح."
+  },
+  {
+    "id": "res_03",
+    "title": "MDN Web Docs: Fetch API",
+    "category": "JavaScript",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+    "description": "شرح fetch مع التعامل مع JSON وحالات التحميل والخطأ."
+  },
+  {
+    "id": "res_04",
+    "title": "CSS Flexbox Guide",
+    "category": "CSS",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+    "description": "أساسيات Flexbox لبناء تخطيطات مرنة ومتجاوبة."
+  },
+  {
+    "id": "res_05",
+    "title": "CSS Grid Guide",
+    "category": "CSS",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+    "description": "مرجع Grid لتقسيم الصفحة إلى أعمدة وصفوف بشكل احترافي."
+  },
+  {
+    "id": "res_06",
+    "title": "HTML Semantic Elements",
+    "category": "HTML",
+    "link": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+    "description": "فهم العناصر الدلالية مثل header و nav و main و section."
+  },
+  {
+    "id": "res_07",
+    "title": "Form Validation Basics",
+    "category": "HTML",
+    "link": "https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation",
+    "description": "أساسيات التحقق من نماذج الإدخال مع رسائل خطأ واضحة."
+  },
+  {
+    "id": "res_08",
+    "title": "ARIA Authoring Practices",
+    "category": "Accessibility",
+    "link": "https://www.w3.org/WAI/ARIA/apg/",
+    "description": "إرشادات تحسين الوصولية للأزرار والقوائم والتنقل."
+  },
+  {
+    "id": "res_09",
+    "title": "Date Handling in JavaScript",
+    "category": "JavaScript",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+    "description": "التعامل مع Date والمقارنة بين التواريخ بطريقة صحيحة."
+  },
+  {
+    "id": "res_10",
+    "title": "Responsive Design Basics",
+    "category": "CSS",
+    "link": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design",
+    "description": "مبادئ Mobile-First و Media Queries."
+  },
+  {
+    "id": "res_11",
+    "title": "Event Delegation Explained",
+    "category": "JavaScript",
+    "link": "https://javascript.info/event-delegation",
+    "description": "شرح عملي لـ Event Delegation داخل القوائم."
+  },
+  {
+    "id": "res_12",
+    "title": "Web Storage Security Notes",
+    "category": "Best Practices",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+    "description": "نصائح حول حدود Web Storage وما الذي يصلح لحفظه."
+  }
+]

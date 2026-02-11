@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#app-main">تخطي إلى المحتوى</a>
+
+  <header class="app-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="#dashboard" data-route="dashboard">
+          <span class="logo" aria-hidden="true">SB</span>
+          <span class="brand-title">
+            <strong>StudyBuddy</strong>
+            <span>Student Planner + Habit Tracker + Resources</span>
+          </span>
+        </a>
+
+        <button id="hamburgerBtn" class="icon-btn hamburger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="فتح أو إغلاق القائمة">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav id="main-nav" class="app-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#dashboard" data-route="dashboard">Dashboard</a></li>
+          <li><a class="nav-link" href="#tasks" data-route="tasks">Tasks</a></li>
+          <li><a class="nav-link" href="#habits" data-route="habits">Habits</a></li>
+          <li><a class="nav-link" href="#resources" data-route="resources">Resources</a></li>
+          <li><a class="nav-link" href="#settings" data-route="settings">Settings / About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main" class="container">
+    <section id="dashboard" class="app-section" data-section>
+      <div class="section-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p>ملخص سريع، مهام اليوم، ونسبة الإنجاز.</p>
+        </div>
+      </div>
+
+      <div class="grid cards-3" id="dash-summary"></div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h3>نسبة إنجاز المهام</h3>
+        <div class="progress" aria-label="شريط تقدم إنجاز المهام">
+          <div id="dash-progress-bar" class="progress__bar"></div>
+        </div>
+        <p id="dash-progress-text" style="margin-top:10px;"></p>
+      </div>
+
+      <div class="grid" style="margin-top: 14px;">
+        <div class="card">
+          <h3>Today</h3>
+          <p>المهام المستحقة اليوم أو خلال يومين.</p>
+          <div class="hr"></div>
+          <ul class="list" id="dash-today-list"></ul>
+        </div>
+
+        <div class="card">
+          <h3>إضافة سريعة</h3>
+          <p>أضف مهمة بعنوان وتاريخ استحقاق.</p>
+          <div class="hr"></div>
+
+          <form id="dash-quick-form" class="form" novalidate>
+            <div class="form-grid">
+              <div class="field" id="field-dash-title">
+                <label for="dash-title">Title</label>
+                <input id="dash-title" type="text" placeholder="مثال: مراجعة محاضرة JS" />
+                <div class="field-error" id="err-dash-title"></div>
+              </div>
+
+              <div class="field" id="field-dash-due">
+                <label for="dash-due">Due Date</label>
+                <input id="dash-due" type="date" />
+                <div class="field-error" id="err-dash-due"></div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">إضافة</button>
+              <button class="btn btn--ghost" type="reset">تفريغ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" class="app-section" data-section hidden>
+      <div class="section-head">
+        <div>
+          <h2>Tasks</h2>
+          <p>إضافة، تعديل، حذف، إكمال، مع فلترة وفرز.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="tasks-form-title">إضافة Task</h3>
+        <div class="hr"></div>
+
+        <form id="task-form" class="form" novalidate>
+          <div class="form-grid">
+            <div class="field" id="field-task-title">
+              <label for="task-title">Title</label>
+              <input id="task-title" type="text" placeholder="عنوان المهمة" />
+              <div class="field-error" id="err-task-title"></div>
+            </div>
+
+            <div class="field" id="field-task-due">
+              <label for="task-due">Due Date</label>
+              <input id="task-due" type="date" />
+              <div class="field-error" id="err-task-due"></div>
+            </div>
+
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="task-category">Category</label>
+              <input id="task-category" type="text" placeholder="مثال: جامعة" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="task-desc">Description</label>
+            <textarea id="task-desc" placeholder="اختياري"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button id="task-submit-btn" class="btn btn--primary" type="submit">إضافة</button>
+            <button id="task-cancel-edit" class="btn btn--ghost" type="button" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h3>أدوات التحكم</h3>
+        <div class="hr"></div>
+
+        <div class="controls">
+          <div class="form-grid">
+            <div class="field">
+              <label for="tasks-filter-status">Filter</label>
+              <select id="tasks-filter-status">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tasks-filter-category">Category</label>
+              <select id="tasks-filter-category">
+                <option value="all">All</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tasks-sort">Sort</label>
+              <select id="tasks-sort">
+                <option value="dueDate">Due Date</option>
+                <option value="priority">Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="tasks-count" style="margin:0;color:var(--muted);font-size:13px;"></p>
+        </div>
+      </div>
+
+      <ul class="list" id="tasks-list" style="margin-top: 14px;"></ul>
+    </section>
+
+    <section id="habits" class="app-section" data-section hidden>
+      <div class="section-head">
+        <div>
+          <h2>Habits</h2>
+          <p>متابعة أسبوعية من السبت إلى الجمعة.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>إضافة Habit</h3>
+        <div class="hr"></div>
+
+        <form id="habit-form" class="form" novalidate>
+          <div class="form-grid">
+            <div class="field" id="field-habit-name">
+              <label for="habit-name">اسم العادة</label>
+              <input id="habit-name" type="text" placeholder="مثال: قراءة 20 دقيقة" />
+              <div class="field-error" id="err-habit-name"></div>
+            </div>
+
+            <div class="field" id="field-habit-goal">
+              <label for="habit-goal">Goal (1-7)</label>
+              <input id="habit-goal" type="number" min="1" max="7" value="4" />
+              <div class="field-error" id="err-habit-goal"></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">إضافة</button>
+            <button class="btn btn--ghost" type="reset">تفريغ</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h3>Weekly Summary</h3>
+        <div class="hr"></div>
+        <p id="habits-summary" style="margin:0;color:var(--muted);"></p>
+        <p id="habits-week" style="margin:8px 0 0;color:var(--muted);font-size:13px;"></p>
+      </div>
+
+      <ul class="list" id="habits-list" style="margin-top: 14px;"></ul>
+    </section>
+
+    <section id="resources" class="app-section" data-section hidden>
+      <div class="section-head">
+        <div>
+          <h2>Resources</h2>
+          <p>بحث، فلترة، ومفضلة، مع تحميل عبر fetch.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>بحث وفلترة</h3>
+        <div class="hr"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="res-search">Search</label>
+            <input id="res-search" type="text" placeholder="ابحث في العنوان أو الوصف" />
+          </div>
+
+          <div class="field">
+            <label for="res-category">Category</label>
+            <select id="res-category">
+              <option value="all">All</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="res-status" class="status" style="margin-top: 14px;" hidden></div>
+      <ul class="list" id="res-list" style="margin-top: 14px;"></ul>
+    </section>
+
+    <section id="settings" class="app-section" data-section hidden>
+      <div class="section-head">
+        <div>
+          <h2>Settings / About</h2>
+          <p>الوضع الليلي، إعادة ضبط البيانات، ومعلومات التطبيق.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Theme</h3>
+          <p>بدّل بين Light و Dark.</p>
+          <div class="hr"></div>
+          <div class="btn-row">
+            <button id="theme-toggle" class="btn btn--primary" type="button">تفعيل Dark</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Reset Data</h3>
+          <p>يمسح جميع بياناتك المخزنة في المتصفح.</p>
+          <div class="hr"></div>
+          <div class="btn-row">
+            <button id="reset-data" class="btn btn--danger" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>About</h3>
+          <p>StudyBuddy SPA يساعدك على تنظيم المهام، تتبع العادات، وحفظ الموارد.</p>
+          <div class="hr"></div>
+          <p style="margin:0;"><span style="color:var(--muted);">اسم الطالب:</span> <span id="student-name">سعيد هيثم عدس</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>StudyBuddy SPA. Vanilla JS. LocalStorage. Single Page Application.</span>
+    </div>
+  </footer>
+
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
